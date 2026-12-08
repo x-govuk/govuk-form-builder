@@ -27,7 +27,7 @@ module GOVUKDesignSystemFormBuilder
         end
 
         def label_content
-          [localised_text(:label), @checkbox.text, @value].find(&:presence)
+          localised_text(:label).presence || @checkbox.text.presence || @value
         end
       end
     end
