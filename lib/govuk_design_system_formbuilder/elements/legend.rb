@@ -61,7 +61,9 @@ module GOVUKDesignSystemFormBuilder
       end
 
       def retrieve_text(supplied_text)
-        [supplied_text, localised_text(:legend), @attribute_name&.capitalize].find(&:presence)
+        supplied_text.presence ||
+          localised_text(:legend).presence ||
+          @attribute_name&.capitalize
       end
 
       def size_class(size)
